@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Incoterms 2020 互動式教學</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700;900&family=Noto+Sans+TC:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #071830;
+    --navy2: #0d2645;
+    --navy3: #102e52;
+    --gold: #E8A020;
+    --gold2: #f5bb4a;
+    --cream: #F2EDE4;
+    --text: #dde4ef;
+    --text-dim: #8fa3be;
+    --red: #e05252;
+    --green: #4dba87;
+    --blue-accent: #4a9edd;
+    --radius: 12px;
+    --shadow: 0 8px 32px rgba(0,0,0,0.4);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Noto Sans TC', sans-serif;
+    background: var(--navy);
+    color: var(--text);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── TOP PROGRESS BAR ── */
+  #progress-bar-wrap {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: rgba(7,24,48,0.96);
+    border-bottom: 1px solid rgba(232,160,32,0.2);
+    padding: 10px 24px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  #progress-bar-wrap .logo {
+    font-family: 'Noto Serif TC', serif;
+    font-weight: 900; font-size: 0.85rem;
+    color: var(--gold); white-space: nowrap;
+    letter-spacing: 0.05em;
+  }
+  #progress-track {
+    flex: 1; height: 6px; background: rgba(255,255,255,0.1);
+    border-radius: 3px; overflow: hidden;
+  }
+  #progress-fill {
+    height: 100%; width: 0%;
+    background: linear-gradient(90deg, var(--gold), var(--gold2));
+    border-radius: 3px; transition: width 0.5s ease;
+  }
+  #progress-label { font-size: 0.75rem; color: var(--text-dim); white-space: nowrap; }
+  #timer-display {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem; color: var(--gold2);
+    background: rgba(232,160,32,0.1);
+    padding: 3px 10px; border-radius: 20px;
+    border: 1px solid rgba(232,160,32,0.3);
+  }
+
+  /* ── NAV DOTS ── */
+  #nav-dots {
+    position: fixed; right: 20px; top: 50%; transform: translateY(-50%);
+    z-index: 999; display: flex; flex-direction: column; gap: 10px;
+  }
+  .nav-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.3);
+    cursor: pointer; transition: all 0.3s;
+  }
+  .nav-dot.active { background: var(--gold); border-color: var(--gold); transform: scale(1.3); }
+  .nav-dot:hover { background: var(--gold2); }
+
+  /* ── SECTIONS ── */
+  section {
+    min-height: 100vh; padding: 100px 40px 60px;
+    display: flex; flex-direction: column; justify-content: center;
+    max-width: 1000px; margin: 0 auto;
+  }
+  section.full-width { max-width: 100%; padding: 100px 60px 60px; }
+
+  /* ── HERO ── */
+  #s0 {
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; position: relative;
+    background: radial-gradient(ellipse at 50% 60%, rgba(13,38,69,0.9) 0%, var(--navy) 70%);
+    padding: 80px 40px 60px;
+    max-width: 100%;
+  }
+  .hero-badge {
+    display: inline-block; background: rgba(232,160,32,0.15);
+    border: 1px solid rgba(232,160,32,0.4); color: var(--gold);
+    padding: 6px 18px; border-radius: 20px;
+    font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase;
+    margin-bottom: 24px; animation: fadeDown 0.8s ease;
+  }
+  .hero-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 900; line-height: 1.2;
+    color: var(--cream); margin-bottom: 16px;
+    animation: fadeDown 0.9s ease;
+  }
+  .hero-title span { color: var(--gold); }
+  .hero-sub {
+    font-size: 1.05rem; color: var(--text-dim); max-width: 580px;
+    margin: 0 auto 36px; animation: fadeDown 1s ease;
+  }
+  .hero-stats {
+    display: flex; gap: 32px; justify-content: center; flex-wrap: wrap;
+    margin-bottom: 40px; animation: fadeUp 1.1s ease;
+  }
+  .hero-stat {
+    text-align: center; background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--radius); padding: 16px 28px;
+  }
+  .hero-stat .num { font-family: 'JetBrains Mono'; font-size: 1.8rem; color: var(--gold); font-weight: 600; }
+  .hero-stat .lab { font-size: 0.78rem; color: var(--text-dim); }
+  .start-btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: linear-gradient(135deg, var(--gold), var(--gold2));
+    color: var(--navy); font-weight: 700; font-size: 1.05rem;
+    padding: 14px 36px; border-radius: 30px; border: none; cursor: pointer;
+    animation: fadeUp 1.2s ease; transition: transform 0.2s, box-shadow 0.2s;
+    font-family: 'Noto Sans TC', sans-serif;
+  }
+  .start-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(232,160,32,0.4); }
+  .ship-anim {
+    font-size: 4rem; margin-bottom: 24px;
+    animation: sail 4s ease-in-out infinite;
+  }
+  @keyframes sail { 0%,100%{transform:translateX(-8px) rotate(-2deg)} 50%{transform:translateX(8px) rotate(2deg)} }
+  @keyframes fadeDown { from{opacity:0;transform:translateY(-20px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+
+  /* ── CHAPTER HEADER ── */
+  .ch-label {
+    font-size: 0.75rem; letter-spacing: 0.15em; color: var(--gold);
+    text-transform: uppercase; font-family: 'JetBrains Mono', monospace;
+    margin-bottom: 10px; opacity: 0.8;
+  }
+  .ch-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+    font-weight: 900; color: var(--cream);
+    margin-bottom: 14px; line-height: 1.25;
+  }
+  .ch-title .accent { color: var(--gold); }
+  .ch-desc {
+    font-size: 0.97rem; color: var(--text-dim);
+    max-width: 680px; margin-bottom: 36px;
+    border-left: 3px solid var(--gold); padding-left: 14px;
+  }
+  .time-badge {
+    display: inline-block; background: rgba(77,186,135,0.1);
+    border: 1px solid rgba(77,186,135,0.3); color: var(--green);
+    padding: 4px 14px; border-radius: 14px; font-size: 0.78rem;
+    font-family: 'JetBrains Mono'; margin-bottom: 28px;
+  }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--navy2); border: 1px solid rgba(255,255,255,0.07);
+    border-radius: var(--radius); padding: 24px;
+    transition: border-color 0.3s, transform 0.2s;
+  }
+  .card:hover { border-color: rgba(232,160,32,0.3); transform: translateY(-2px); }
+  .card-grid { display: grid; gap: 16px; }
+  .card-grid.cols2 { grid-template-columns: 1fr 1fr; }
+  .card-grid.cols3 { grid-template-columns: repeat(3, 1fr); }
+  @media(max-width:700px){ .card-grid.cols2,.card-grid.cols3 { grid-template-columns: 1fr; } }
+  .card-icon { font-size: 2rem; margin-bottom: 10px; }
+  .card h3 { font-size: 1rem; font-weight: 700; color: var(--cream); margin-bottom: 6px; }
+  .card p { font-size: 0.88rem; color: var(--text-dim); }
+  .card.highlight { border-color: rgba(232,160,32,0.4); background: rgba(232,160,32,0.05); }
+
+  /* ── ANALOGY BOX ── */
+  .analogy {
+    background: rgba(74,158,221,0.08); border: 1px solid rgba(74,158,221,0.25);
+    border-radius: var(--radius); padding: 20px 24px; margin: 20px 0;
+  }
+  .analogy-label { font-size: 0.72rem; color: var(--blue-accent); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 8px; font-family: 'JetBrains Mono'; }
+  .analogy p { font-size: 0.93rem; color: var(--text); }
+
+  /* ── RISK RULER ── */
+  .risk-ruler-wrap { margin: 32px 0; }
+  .risk-ruler-title { font-size: 0.82rem; color: var(--text-dim); margin-bottom: 12px; }
+  .risk-ruler {
+    position: relative; height: 60px;
+    background: linear-gradient(90deg, rgba(77,186,135,0.15), rgba(232,160,32,0.15), rgba(224,82,82,0.15));
+    border-radius: 8px; border: 1px solid rgba(255,255,255,0.08);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 16px;
+  }
+  .risk-ruler span { font-size: 0.8rem; font-weight: 700; }
+  .risk-ruler .l { color: var(--green); }
+  .risk-ruler .r { color: var(--red); }
+  .risk-pin {
+    position: absolute; top: -22px;
+    display: flex; flex-direction: column; align-items: center;
+    transition: left 0.5s cubic-bezier(.34,1.56,.64,1);
+  }
+  .risk-pin .pin-label {
+    background: var(--gold); color: var(--navy);
+    font-family: 'JetBrains Mono'; font-weight: 700; font-size: 0.78rem;
+    padding: 3px 10px; border-radius: 10px; white-space: nowrap;
+  }
+  .risk-pin::after { content:'▼'; color: var(--gold); font-size: 0.7rem; margin-top: 2px; }
+
+  /* ── INCOTERMS SELECTOR ── */
+  .term-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+  .term-tab {
+    padding: 6px 14px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.15);
+    background: transparent; color: var(--text-dim); cursor: pointer; font-size: 0.82rem;
+    font-family: 'JetBrains Mono'; font-weight: 600;
+    transition: all 0.2s;
+  }
+  .term-tab:hover { border-color: var(--gold2); color: var(--gold2); }
+  .term-tab.active { background: var(--gold); color: var(--navy); border-color: var(--gold); font-weight: 700; }
+  .term-tab.sea-only { border-color: rgba(74,158,221,0.4); }
+  .term-tab.sea-only.active { background: var(--blue-accent); border-color: var(--blue-accent); }
+
+  .term-detail { display: none; animation: fadeUp 0.35s ease; }
+  .term-detail.show { display: block; }
+
+  .term-header { display: flex; align-items: flex-start; gap: 20px; margin-bottom: 20px; flex-wrap: wrap; }
+  .term-code {
+    font-family: 'JetBrains Mono'; font-size: 2rem; font-weight: 700; color: var(--gold);
+    background: rgba(232,160,32,0.1); border: 2px solid rgba(232,160,32,0.3);
+    border-radius: 10px; padding: 8px 18px; line-height: 1;
+  }
+  .term-code.blue { color: var(--blue-accent); background: rgba(74,158,221,0.1); border-color: rgba(74,158,221,0.3); }
+  .term-info h3 { font-size: 1.1rem; font-weight: 700; color: var(--cream); }
+  .term-info .cn { font-size: 0.85rem; color: var(--text-dim); margin-bottom: 4px; }
+  .term-who { display: flex; gap: 12px; margin-top: 20px; flex-wrap: wrap; }
+  .term-who-box {
+    flex: 1; min-width: 200px; border-radius: 10px; padding: 14px;
+  }
+  .term-who-box.seller { background: rgba(77,186,135,0.08); border: 1px solid rgba(77,186,135,0.2); }
+  .term-who-box.buyer  { background: rgba(224,82,82,0.08);  border: 1px solid rgba(224,82,82,0.2); }
+  .term-who-box h4 { font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 8px; font-family: 'JetBrains Mono'; }
+  .term-who-box.seller h4 { color: var(--green); }
+  .term-who-box.buyer h4  { color: var(--red); }
+  .term-who-box ul { list-style: none; }
+  .term-who-box li { font-size: 0.86rem; padding: 3px 0; color: var(--text); }
+  .term-who-box li::before { content: '✓ '; color: inherit; }
+  .term-tip {
+    background: rgba(232,160,32,0.06); border: 1px solid rgba(232,160,32,0.2);
+    border-radius: 8px; padding: 12px 16px; margin-top: 14px; font-size: 0.86rem;
+  }
+  .term-tip b { color: var(--gold); }
+
+  /* ── JOURNEY DIAGRAM ── */
+  .journey {
+    display: flex; align-items: center; margin: 20px 0; overflow-x: auto; padding: 10px 0;
+    gap: 0;
+  }
+  .j-stop {
+    display: flex; flex-direction: column; align-items: center; min-width: 80px;
+  }
+  .j-icon { font-size: 1.5rem; margin-bottom: 6px; }
+  .j-label { font-size: 0.72rem; color: var(--text-dim); text-align: center; }
+  .j-line {
+    flex: 1; height: 3px; min-width: 30px;
+    background: rgba(255,255,255,0.15); position: relative;
+  }
+  .j-line.seller-zone { background: linear-gradient(90deg, var(--green), var(--green)); }
+  .j-line.buyer-zone  { background: linear-gradient(90deg, var(--red), var(--red)); }
+  .j-line.split { 
+    background: linear-gradient(90deg, var(--green) 50%, var(--red) 50%);
+  }
+  .j-risk-point {
+    position: absolute; top: -18px; left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.65rem; color: var(--gold); white-space: nowrap;
+    background: var(--navy2); padding: 2px 6px; border-radius: 4px;
+    border: 1px solid rgba(232,160,32,0.3);
+  }
+
+  /* ── CASE STUDY ── */
+  .case-card {
+    background: var(--navy2); border: 1px solid rgba(255,255,255,0.07);
+    border-radius: var(--radius); padding: 24px; margin-bottom: 20px;
+    cursor: pointer; transition: all 0.3s;
+  }
+  .case-card:hover { border-color: rgba(232,160,32,0.3); }
+  .case-card.open { border-color: var(--gold); }
+  .case-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .case-meta { display: flex; align-items: center; gap: 12px; flex: 1; }
+  .case-num {
+    font-family: 'JetBrains Mono'; font-size: 1.2rem; color: var(--gold);
+    background: rgba(232,160,32,0.1); width: 40px; height: 40px;
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-weight: 700; flex-shrink: 0;
+  }
+  .case-title h4 { font-size: 1rem; font-weight: 700; color: var(--cream); }
+  .case-title p { font-size: 0.82rem; color: var(--text-dim); }
+  .case-toggle { font-size: 1.2rem; color: var(--text-dim); transition: transform 0.3s; }
+  .case-card.open .case-toggle { transform: rotate(45deg); color: var(--gold); }
+  .case-body { display: none; margin-top: 18px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.07); }
+  .case-card.open .case-body { display: block; }
+  .case-scene { font-size: 0.9rem; color: var(--text); margin-bottom: 12px; }
+  .case-problem {
+    background: rgba(224,82,82,0.07); border: 1px solid rgba(224,82,82,0.2);
+    border-radius: 8px; padding: 12px 16px; margin-bottom: 10px; font-size: 0.86rem;
+  }
+  .case-problem b { color: var(--red); }
+  .case-solution {
+    background: rgba(77,186,135,0.07); border: 1px solid rgba(77,186,135,0.2);
+    border-radius: 8px; padding: 12px 16px; font-size: 0.86rem;
+  }
+  .case-solution b { color: var(--green); }
+
+  /* ── TABLE ── */
+  .data-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+  .data-table th {
+    background: rgba(232,160,32,0.1); color: var(--gold);
+    padding: 10px 14px; text-align: left; font-family: 'JetBrains Mono';
+    border-bottom: 2px solid rgba(232,160,32,0.3); font-size: 0.78rem; letter-spacing: 0.08em;
+  }
+  .data-table td { padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.05); color: var(--text); }
+  .data-table tr:hover td { background: rgba(255,255,255,0.02); }
+  .badge {
+    display: inline-block; padding: 2px 10px; border-radius: 10px; font-size: 0.75rem; font-weight: 700;
+  }
+  .badge.good { background: rgba(77,186,135,0.15); color: var(--green); }
+  .badge.bad  { background: rgba(224,82,82,0.15);  color: var(--red); }
+  .badge.ok   { background: rgba(232,160,32,0.15); color: var(--gold2); }
+
+  /* ── QUIZ ── */
+  #quiz-wrap { max-width: 720px; margin: 0 auto; }
+  .quiz-q {
+    background: var(--navy2); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: var(--radius); padding: 28px; margin-bottom: 24px;
+    transition: border-color 0.3s;
+  }
+  .quiz-q.correct { border-color: var(--green); }
+  .quiz-q.wrong   { border-color: var(--red); }
+  .q-num { font-family: 'JetBrains Mono'; font-size: 0.75rem; color: var(--text-dim); margin-bottom: 8px; letter-spacing: 0.1em; }
+  .q-text { font-size: 1rem; font-weight: 500; color: var(--cream); margin-bottom: 18px; line-height: 1.5; }
+  .q-options { display: flex; flex-direction: column; gap: 10px; }
+  .q-opt {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px; padding: 12px 16px; cursor: pointer;
+    font-size: 0.9rem; color: var(--text); transition: all 0.2s; text-align: left;
+    font-family: 'Noto Sans TC', sans-serif;
+  }
+  .q-opt:hover:not(:disabled) { border-color: var(--gold2); color: var(--cream); background: rgba(232,160,32,0.06); }
+  .q-opt.selected { border-color: var(--gold); background: rgba(232,160,32,0.1); color: var(--cream); }
+  .q-opt.correct-ans { border-color: var(--green) !important; background: rgba(77,186,135,0.12) !important; color: var(--green) !important; }
+  .q-opt.wrong-ans   { border-color: var(--red)   !important; background: rgba(224,82,82,0.12)  !important; color: var(--red)   !important; }
+  .q-opt:disabled { cursor: default; }
+  .q-explain {
+    display: none; margin-top: 14px; padding: 12px 16px;
+    background: rgba(74,158,221,0.08); border: 1px solid rgba(74,158,221,0.2);
+    border-radius: 8px; font-size: 0.86rem; color: var(--text); line-height: 1.6;
+  }
+  .q-explain.show { display: block; }
+
+  #quiz-submit {
+    display: block; width: 100%; padding: 16px;
+    background: linear-gradient(135deg, var(--gold), var(--gold2));
+    color: var(--navy); font-weight: 700; font-size: 1.05rem;
+    border: none; border-radius: var(--radius); cursor: pointer;
+    font-family: 'Noto Sans TC', sans-serif; margin-top: 8px;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  #quiz-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(232,160,32,0.3); }
+  #quiz-submit:disabled { opacity: 0.5; cursor: default; }
+
+  #quiz-result {
+    display: none; text-align: center; padding: 40px 24px;
+    background: var(--navy2); border-radius: var(--radius); border: 1px solid rgba(232,160,32,0.2);
+  }
+  .result-score { font-family: 'JetBrains Mono'; font-size: 4rem; font-weight: 700; color: var(--gold); }
+  .result-label { font-size: 1.1rem; color: var(--text-dim); margin: 8px 0 20px; }
+  .result-msg { font-size: 1rem; color: var(--cream); margin-bottom: 24px; }
+  #retry-btn {
+    background: transparent; border: 2px solid var(--gold); color: var(--gold);
+    padding: 10px 28px; border-radius: 24px; cursor: pointer; font-size: 0.95rem;
+    font-family: 'Noto Sans TC', sans-serif; transition: all 0.2s;
+  }
+  #retry-btn:hover { background: var(--gold); color: var(--navy); }
+
+  /* ── DIVIDER ── */
+  .section-divider {
+    border: none; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(232,160,32,0.2), transparent);
+    margin: 0;
+  }
+
+  /* ── HIGHLIGHT BOX ── */
+  .highlight-box {
+    background: linear-gradient(135deg, rgba(232,160,32,0.08), rgba(232,160,32,0.03));
+    border: 1px solid rgba(232,160,32,0.25); border-radius: var(--radius);
+    padding: 20px 24px; margin: 20px 0;
+  }
+  .highlight-box .hb-title { color: var(--gold); font-weight: 700; margin-bottom: 8px; font-size: 0.9rem; }
+  .highlight-box p { font-size: 0.9rem; color: var(--text); }
+
+  /* Scroll indicator */
+  .scroll-hint { text-align: center; color: var(--text-dim); font-size: 0.8rem; margin-top: 32px; animation: bounce 2s infinite; }
+  @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(6px)} }
+
+  /* ── RESPONSIVE ── */
+  @media(max-width:600px){
+    section { padding: 80px 20px 40px; }
+    .term-tabs .term-tab { font-size: 0.75rem; padding: 5px 10px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- PROGRESS BAR -->
+<div id="progress-bar-wrap">
+  <div class="logo">📦 Incoterms 2020</div>
+  <div id="progress-track"><div id="progress-fill"></div></div>
+  <div id="progress-label">第 <span id="cur-sec">0</span> / 6 章</div>
+  <div id="timer-display">00:00</div>
+</div>
+
+<!-- NAV DOTS -->
+<div id="nav-dots">
+  <div class="nav-dot active" onclick="scrollToSection(0)" title="封面"></div>
+  <div class="nav-dot" onclick="scrollToSection(1)" title="基礎概念"></div>
+  <div class="nav-dot" onclick="scrollToSection(2)" title="11個術語"></div>
+  <div class="nav-dot" onclick="scrollToSection(3)" title="2020新變化"></div>
+  <div class="nav-dot" onclick="scrollToSection(4)" title="實務案例"></div>
+  <div class="nav-dot" onclick="scrollToSection(5)" title="金融工具"></div>
+  <div class="nav-dot" onclick="scrollToSection(6)" title="隨堂測驗"></div>
+</div>
+
+<!-- ════════════════════════════════════════ -->
+<!-- S0: HERO                                -->
+<!-- ════════════════════════════════════════ -->
+<section id="s0" style="max-width:100%">
+  <div class="ship-anim">🚢</div>
+  <div class="hero-badge">🎓 大學一年級 × 45 分鐘 互動教學</div>
+  <h1 class="hero-title">Incoterms <span>2020</span><br>國際貿易術語大解密</h1>
+  <p class="hero-sub">買賣東西要跨越海洋，誰負責搬？誰負責保？誰要繳關稅？<br>學完這一課，你就懂全世界的貿易「共同語言」。</p>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="num">11</div>
+      <div class="lab">個貿易術語</div>
+    </div>
+    <div class="hero-stat">
+      <div class="num">90%</div>
+      <div class="lab">國際合約使用</div>
+    </div>
+    <div class="hero-stat">
+      <div class="num">1936</div>
+      <div class="lab">年創立至今</div>
+    </div>
+    <div class="hero-stat">
+      <div class="num">45</div>
+      <div class="lab">分鐘學會</div>
+    </div>
+  </div>
+  <button class="start-btn" onclick="scrollToSection(1)">▶ 開始上課</button>
+  <div class="scroll-hint" style="margin-top:40px">↓ 向下捲動</div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ════════════════════════════════════════ -->
+<!-- S1: 基礎概念                            -->
+<!-- ════════════════════════════════════════ -->
+<section id="s1">
+  <div class="ch-label">Chapter 01 · 約 8 分鐘</div>
+  <h2 class="ch-title">Incoterms 是什麼？<br><span class="accent">為什麼全世界都要用它？</span></h2>
+  <div class="ch-desc">就像「交通規則」讓大家開車不混亂，Incoterms 讓來自不同國家的買方和賣方，用同一套規則做生意。</div>
+  <div class="time-badge">⏱ 預計 8 分鐘</div>
+
+  <div class="analogy">
+    <div class="analogy-label">🛵 生活比喻：網購外送</div>
+    <p>你在蝦皮買東西：<strong>誰負責打包？誰付運費？包裹在路上摔壞了算誰的？</strong><br>
+    國際貿易也一樣！只是規模換成了貨船、飛機、幾十個國家的海關。Incoterms 就是解決這三個問題的「規則書」。</p>
+  </div>
+
+  <div class="card-grid cols3" style="margin-bottom:24px">
+    <div class="card">
+      <div class="card-icon">⚖️</div>
+      <h3>義務（誰做什麼）</h3>
+      <p>誰負責打包？裝貨？安排貨車？辦理海關手續？</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🎯</div>
+      <h3>風險（算誰的損失）</h3>
+      <p>貨物在哪個地點、哪個時刻「出事」，就算誰的損失？</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">💰</div>
+      <h3>費用（誰來付錢）</h3>
+      <p>運費、保險費、進口關稅、港口操作費⋯⋯各付各的。</p>
+    </div>
+  </div>
+
+  <div class="highlight-box">
+    <div class="hb-title">🚨 超重要觀念！Incoterms 不管這些：</div>
+    <p>❌ 貨物所有權什麼時候換人（這要看合約法）<br>
+    ❌ 付款方式是先付還是後付<br>
+    ❌ 貨物品質有沒有問題的賠償責任<br>
+    ✅ 它只管：<strong>風險、費用、義務</strong> 這三件事！</p>
+  </div>
+
+  <div class="analogy">
+    <div class="analogy-label">📜 法律地位</div>
+    <p>Incoterms <strong>不是法律</strong>，是「合約條款」。就像你買東西的保固書，要寫進合約才有用。<br>
+    合約要寫：<code style="background:rgba(255,255,255,0.08);padding:2px 6px;border-radius:4px;font-family:'JetBrains Mono'">FOB Shanghai Incoterms 2020</code> 才算數！</p>
+  </div>
+
+  <div class="card-grid cols2" style="margin-top:8px">
+    <div class="card highlight">
+      <div class="card-icon">📅</div>
+      <h3>最新版本：Incoterms 2020</h3>
+      <p>2020年1月1日正式生效。共有 <strong>11 個術語</strong>，分為「任何運輸模式」和「僅限海運」兩大類。</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🏛️</div>
+      <h3>由誰制定？</h3>
+      <p>國際商會（ICC）自 1936 年起制定，每隔約 10 年修訂一次，已有近 90 年歷史。</p>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ════════════════════════════════════════ -->
+<!-- S2: 11個術語                            -->
+<!-- ════════════════════════════════════════ -->
+<section id="s2">
+  <div class="ch-label">Chapter 02 · 約 12 分鐘</div>
+  <h2 class="ch-title">11 個術語全攻略<br><span class="accent">從賣方最懶 → 買方最懶</span></h2>
+  <div class="ch-desc">把 11 個術語想像成一把尺：左邊是賣方什麼都不管（EXW），右邊是賣方包山包海（DDP）。點擊下方術語查看詳細說明。</div>
+  <div class="time-badge">⏱ 預計 12 分鐘</div>
+
+  <!-- Risk Ruler -->
+  <div class="risk-ruler-wrap">
+    <div class="risk-ruler-title">📊 責任尺：賣方責任 ← → 買方責任</div>
+    <div class="risk-ruler" id="risk-ruler">
+      <span class="l">賣方責任最小</span>
+      <span class="r">賣方責任最大</span>
+      <div class="risk-pin" id="risk-pin" style="left:5%">
+        <div class="pin-label" id="pin-label">EXW</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Group Labels -->
+  <div style="display:flex;gap:16px;margin-bottom:14px;flex-wrap:wrap">
+    <div style="font-size:0.8rem;"><span style="background:rgba(232,160,32,0.2);padding:3px 10px;border-radius:10px;color:var(--gold)">🌍 任何運輸模式（7個）</span></div>
+    <div style="font-size:0.8rem;"><span style="background:rgba(74,158,221,0.2);padding:3px 10px;border-radius:10px;color:var(--blue-accent)">🚢 僅限海運/內陸水路（4個）</span></div>
+  </div>
+
+  <!-- Term Tabs -->
+  <div class="term-tabs" id="term-tabs">
+    <button class="term-tab active" onclick="showTerm('EXW',0)" data-pos="3">EXW</button>
+    <button class="term-tab" onclick="showTerm('FCA',1)" data-pos="17">FCA</button>
+    <button class="term-tab" onclick="showTerm('CPT',2)" data-pos="31">CPT</button>
+    <button class="term-tab" onclick="showTerm('CIP',3)" data-pos="42">CIP</button>
+    <button class="term-tab" onclick="showTerm('DAP',4)" data-pos="57">DAP</button>
+    <button class="term-tab" onclick="showTerm('DPU',5)" data-pos="70">DPU</button>
+    <button class="term-tab" onclick="showTerm('DDP',6)" data-pos="83">DDP</button>
+    <button class="term-tab sea-only" onclick="showTerm('FAS',7)" data-pos="22">FAS 🌊</button>
+    <button class="term-tab sea-only" onclick="showTerm('FOB',8)" data-pos="33">FOB 🌊</button>
+    <button class="term-tab sea-only" onclick="showTerm('CFR',9)" data-pos="47">CFR 🌊</button>
+    <button class="term-tab sea-only" onclick="showTerm('CIF',10)" data-pos="58">CIF 🌊</button>
+  </div>
+
+  <!-- Term Details -->
+  <div id="term-display">
+
+    <div class="term-detail show" id="td-EXW">
+      <div class="term-header">
+        <div class="term-code">EXW</div>
+        <div class="term-info">
+          <div class="cn">工廠交貨 ｜ Ex Works</div>
+          <h3>賣方最懶的術語——只要把貨放在工廠門口！</h3>
+        </div>
+      </div>
+      <div class="journey">
+        <div class="j-stop"><div class="j-icon">🏭</div><div class="j-label">賣方工廠</div></div>
+        <div class="j-line seller-zone" style="width:20px"><div class="j-risk-point">風險移轉 ↑</div></div>
+        <div class="j-stop"><div class="j-icon">🚛</div><div class="j-label">國內運輸</div></div>
+        <div class="j-line buyer-zone"></div>
+        <div class="j-stop"><div class="j-icon">🛃</div><div class="j-label">出口清關</div></div>
+        <div class="j-line buyer-zone"></div>
+        <div class="j-stop"><div class="j-icon">🚢</div><div class="j-label">主要運輸</div></div>
+        <div class="j-line buyer-zone"></div>
+        <div class="j-stop"><div class="j-icon">🏪</div><div class="j-label">買方倉庫</div></div>
+      </div>
+      <div class="term-who">
+        <div class="term-who-box seller">
+          <h4>🟢 賣方負責</h4>
+          <ul><li>準備貨物</li><li>提供發票</li></ul>
+        </div>
+        <div class="term-who-box buyer">
+          <h4>🔴 買方負責</h4>
+          <ul><li>來工廠自取</li><li>所有運輸費用</li><li>出口/進口清關</li><li>保險費</li></ul>
+        </div>
+      </div>
+      <div class="term-tip">💡 <b>比喻：</b>就像你買二手車，自己去賣家家門口把車開走，路上出事跟賣家無關。<br>⚠️ <b>陷阱：</b>買方在出口國若沒有公司，可能根本無法辦出口清關！通常不建議新手使用。</div>
+    </div>
+
+    <div class="term-detail" id="td-FCA">
+      <div class="term-header">
+        <div class="term-code">FCA</div>
+        <div class="term-info">
+          <div class="cn">貨運承運人交貨 ｜ Free Carrier</div>
+          <h3>賣方把貨交給買方指定的「快遞公司」就完成了！</h3>
+        </div>
+      </div>
+      <div class="journey">
+        <div class="j-stop"><div class="j-icon">🏭</div><div class="j-label">賣方工廠</div></div>
+        <div class="j-line seller-zone"></div>
+        <div class="j-stop"><div class="j-icon">🏢</div><div class="j-label">交貨地點<br><small>(倉庫/港口)</small></div></div>
+        <div class="j-line buyer-zone" style="position:relative"><div class="j-risk-point">風險移轉 ↑</div></div>
+        <div class="j-stop"><div class="j-icon">🚢</div><div class="j-label">主要運輸</div></div>
+        <div class="j-line buyer-zone"></div>
+        <div class="j-stop"><div class="j-icon">🏪</div><div class="j-label">買方目的地</div></div>
+      </div>
+      <div class="term-who">
+        <div class="term-who-box seller">
+          <h4>🟢 賣方負責</h4>
+          <ul><li>打包貨物</li><li>辦理出口清關</li><li>送到指定交貨點</li></ul>
+        </div>
+        <div class="term-who-box buyer">
+          <h4>🔴 買方負責</h4>
+          <ul><li>安排/付費主要運輸</li><li>保險費</li><li>進口清關+關稅</li></ul>
+        </div>
+      </div>
+      <div class="term-tip">💡 <b>推薦：</b>貨櫃貿易的最佳選擇！風險在倉庫交貨時就移轉，不用等到船才算。<br>✨ <b>2020新增：</b>可要求買方指示船公司，在貨物裝船後補發「裝船提單」給賣方，方便信用狀結款。</div>
+    </div>
+
+    <div class="term-detail" id="td-CPT">
+      <div class="term-header">
+        <div class="term-code">CPT</div>
+        <div class="term-info">
+          <div class="cn">運費付至 ｜ Carriage Paid To</div>
+          <h3>賣方付運費，但風險提早移轉！（費用和風險分離）</h3>
+        </div>
+      </div>
+      <div class="journey">
+        <div class="j-stop"><div class="j-icon">🏭</div><div class="j-label">賣方工廠</div></div>
+        <div class="j-line seller-zone"></div>
+        <div class="j-stop"><div class="j-icon">🚛</div><div class="j-label">第一承運人<br><small>(風險移轉點)</small></div></div>
+        <div class="j-line buyer-zone" style="position:relative"><div class="j-risk-point">風險移轉 ↑</div></div>
+        <div class="j-stop"><div class="j-icon">🚢</div><div class="j-label">主要運輸</div></div>
+        <div class="j-line buyer-zone"></div>
+        <div class="j-stop"><div class="j-icon">🏪</div><div class="j-label">目的地</div></div>
+      </div>
+      <div class="term-who">
+        <div class="term-who-box seller">
+          <h4>🟢 賣方負責</h4>
+          <ul><li>出口清關</li><li>支付到目的地的運費</li></ul>
+        </div>
+        <div class="term-who-box buyer">
+          <h4>🔴 買方負責</h4>
+          <ul><li>貨交第一承運人後的風險</li><li>保險費（自行決定）</li><li>進口清關+關稅</li></ul>
+        </div>
+      </div>
+      <div class="term-tip">⚠️ <b>注意：</b>賣方「付運費」，但「風險」在交給第一台貨車/飛機時就移轉了。貨物在船上出事，算買方的！</div>
+    </div>
+
+    <div class="term-detail" id="td-CIP">
+      <div class="term-header">
+        <div class="term-code">CIP</div>
+        <div class="term-info">
+          <div class="cn">運費及保險費付至 ｜ Carriage and Insurance Paid To</div>
+          <h3>像 CPT，但賣方還要幫買方買保險（全險！）</h3>
+        </div>
+      </div>
+      <div class="term-who">
+        <div class="term-who-box seller">
+          <h4>🟢 賣方負責</h4>
+          <ul><li>出口清關</li><li>到目的地的運費</li><li>🆕 購買全險（ICC A款）</li></ul>
+        </div>
+        <div class="term-who-box buyer">
+          <h4>🔴 買方負責</h4>
+          <ul><li>貨交第一承運人後的風險</li><li>進口清關+關稅</li></ul>
+        </div>
+      </div>
+      <div class="term-tip">✨ <b>2020重大變化：</b>CIP 升級為「全險（ICC A款）」！適合高價製成品（電子、機械）。<br>（注意：CIF 的保險仍維持最低保障的 C款，適合大宗散裝貨物）</div>
+    </div>
+
+    <div class="term-detail" id="td-DAP">
+      <div class="term-header">
+        <div class="term-code">DAP</div>
+        <div class="term-info">
+          <div class="cn">目的地交貨 ｜ Delivered at Place</div>
+          <h3>賣方把貨送到買方家門口，但不幫忙搬下車！</h3>
+        </div>
+      </div>
+      <div class="journey">
+        <div class="j-stop"><div class="j-icon">🏭</div><div class="j-label">賣方工廠</div></div>
+        <div class="j-line seller-zone"></div>
+        <div class="j-stop"><div class="j-icon">🚢</div><div class="j-label">主要運輸</div></div>
+        <div class="j-line seller-zone"></div>
+        <div class="j-stop"><div class="j-icon">🏠</div><div class="j-label">買方目的地<br><small>(準備卸貨)</small></div></div>
+        <div class="j-line buyer-zone" style="position:relative"><div class="j-risk-point">風險移轉 ↑</div></div>
+        <div class="j-stop"><div class="j-icon">📦</div><div class="j-label">卸貨完成</div></div>
+      </div>
+      <div class="term-who">
+        <div class="term-who-box seller">
+          <h4>🟢 賣方負責</h4>
+          <ul><li>所有運輸費用</li><li>出口清關</li><li>送達目的地（不含卸貨）</li></ul>
+        </div>
+        <div class="term-who-box buyer">
+          <h4>🔴 買方負責</h4>
+          <ul><li>卸貨費用與風險</li><li>進口清關+關稅</li></ul>
+        </div>
+      </div>
+      <div class="term-tip">💡 <b>比喻：</b>外送員把食物送到你家門口，但不幫你端進來。卸貨算買方的事！</div>
+    </div>
+
+    <div class="term-detail" id="td-DPU">
+      <div class="term-header">
+        <div class="term-code">DPU</div>
+        <div class="term-info">
+          <div class="cn">目的地卸貨交貨 ｜ Delivered at Place Unloaded</div>
+          <h3>🆕 2020新術語！賣方送達並負責卸貨</h3>
+        </div>
+      </div>
+      <div class="term-who">
+        <div class="term-who-box seller">
+          <h4>🟢 賣方負責</h4>
+          <ul><li>所有運輸費用</li><li>出口清關</li><li>送達目的地</li><li>✅ 負責卸貨！</li></ul>
+        </div>
+        <div class="term-who-box buyer">
+          <h4>🔴 買方負責</h4>
+          <ul><li>進口清關+關稅</li><li>卸貨後的一切</li></ul>
+        </div>
+      </div>
+      <div class="term-tip">✨ <b>2020變化：</b>取代舊版 DAT，交貨地點不再限於「碼頭/終端站」，可以是工廠、倉庫、任何地方。<br>這是 11 個術語中，<strong>唯一</strong>規定賣方在目的地負責卸貨的術語！</div>
+    </div>
+
+    <div class="term-detail" id="td-DDP">
+      <div class="term-header">
+        <div class="term-code">DDP</div>
+        <div class="term-info">
+          <div class="cn">完稅後交貨 ｜ Delivered Duty Paid</div>
+          <h3>賣方最累的術語——連進口關稅都賣方付！</h3>
+        </div>
+      </div>
+      <div class="journey">
+        <div class="j-stop"><div class="j-icon">🏭</div><div class="j-label">賣方工廠</div></div>
+        <div class="j-line seller-zone"></div>
+        <div class="j-stop"><div class="j-icon">🛃</div><div class="j-label">出口清關</div></div>
+        <div class="j-line seller-zone"></div>
+        <div class="j-stop"><div class="j-icon">🚢</div><div class="j-label">主要運輸</div></div>
+        <div class="j-line seller-zone"></div>
+        <div class="j-stop"><div class="j-icon">🛃</div><div class="j-label">進口清關<br>+關稅</div></div>
+        <div class="j-line seller-zone"></div>
+        <div class="j-stop"><div class="j-icon">🏠</div><div class="j-label">買方家門口</div></div>
+        <div class="j-line buyer-zone" style="width:20px"><div class="j-risk-point">移轉 ↑</div></div>
+      </div>
+      <div class="term-who">
+        <div class="term-who-box seller">
+          <h4>🟢 賣方負責</h4>
+          <ul><li>一切！包括進口關稅</li><li>出口/進口清關</li><li>全程運費與保險</li></ul>
+        </div>
+        <div class="term-who-box buyer">
+          <h4>🔴 買方負責</h4>
+          <ul><li>幾乎什麼都不用管！</li><li>只要收貨就好</li></ul>
+        </div>
+      </div>
+      <div class="term-tip">⚠️ <b>陷阱：</b>如果賣方在進口國沒有辦稅務抵扣的資格，DDP 會讓賣方虧大錢！請謹慎使用。</div>
+    </div>
+
+    <div class="term-detail" id="td-FAS">
+      <div class="term-header">
+        <div class="term-code blue">FAS</div>
+        <div class="term-info">
+          <div class="cn">船邊交貨 ｜ Free Alongside Ship 🌊 僅限海運</div>
+          <h3>賣方只要把貨運到碼頭、放在船邊就完成了</h3>
+        </div>
+      </div>
+      <div class="term-who">
+        <div class="term-who-box seller">
+          <h4>🟢 賣方負責</h4>
+          <ul><li>出口清關</li><li>送貨到船邊（碼頭）</li></ul>
+        </div>
+        <div class="term-who-box buyer">
+          <h4>🔴 買方負責</h4>
+          <ul><li>裝船費用</li><li>主要海運費</li><li>進口清關+關稅</li></ul>
+        </div>
+      </div>
+      <div class="term-tip">💡 適用散裝貨（如穀物、鋼材），風險在貨物抵達「船邊」時就移轉給買方。</div>
+    </div>
+
+    <div class="term-detail" id="td-FOB">
+      <div class="term-header">
+        <div class="term-code blue">FOB</div>
+        <div class="term-info">
+          <div class="cn">裝運港船上交貨 ｜ Free on Board 🌊 僅限海運</div>
+          <h3>最常被誤用的術語！貨放上船甲板，風險才移轉</h3>
+        </div>
+      </div>
+      <div class="journey">
+        <div class="j-stop"><div class="j-icon">🏭</div><div class="j-label">賣方工廠</div></div>
+        <div class="j-line seller-zone"></div>
+        <div class="j-stop"><div class="j-icon">⚓</div><div class="j-label">起運港<br>裝上船</div></div>
+        <div class="j-line buyer-zone" style="position:relative"><div class="j-risk-point">風險移轉 ↑</div></div>
+        <div class="j-stop"><div class="j-icon">🌊</div><div class="j-label">海洋運輸</div></div>
+        <div class="j-line buyer-zone"></div>
+        <div class="j-stop"><div class="j-icon">🏪</div><div class="j-label">目的港</div></div>
+      </div>
+      <div class="term-who">
+        <div class="term-who-box seller">
+          <h4>🟢 賣方負責</h4>
+          <ul><li>出口清關</li><li>裝載上船</li></ul>
+        </div>
+        <div class="term-who-box buyer">
+          <h4>🔴 買方負責</h4>
+          <ul><li>海運費</li><li>保險費</li><li>進口清關+關稅</li></ul>
+        </div>
+      </div>
+      <div class="term-tip">⚠️ <b>最常見錯誤：</b>貨櫃貿易用 FOB 會有「風險空窗期」！貨在貨櫃堆場等待裝船的 3-5 天，出事算賣方的。<br>✅ <b>正確做法：</b>貨櫃貿易請改用 <strong>FCA</strong>！</div>
+    </div>
+
+    <div class="term-detail" id="td-CFR">
+      <div class="term-header">
+        <div class="term-code blue">CFR</div>
+        <div class="term-info">
+          <div class="cn">成本加運費 ｜ Cost and Freight 🌊 僅限海運</div>
+          <h3>賣方付到目的港的運費，但風險在裝船時就移轉了</h3>
+        </div>
+      </div>
+      <div class="term-who">
+        <div class="term-who-box seller">
+          <h4>🟢 賣方負責</h4>
+          <ul><li>出口清關</li><li>支付海運費到目的港</li></ul>
+        </div>
+        <div class="term-who-box buyer">
+          <h4>🔴 買方負責</h4>
+          <ul><li>裝船後的風險</li><li>自行投保</li><li>進口清關+關稅</li></ul>
+        </div>
+      </div>
+      <div class="term-tip">💡 和 CPT 很像，差別在 CFR 只用於海運，風險點在「起運港裝船」。</div>
+    </div>
+
+    <div class="term-detail" id="td-CIF">
+      <div class="term-header">
+        <div class="term-code blue">CIF</div>
+        <div class="term-info">
+          <div class="cn">成本、保險費加運費 ｜ Cost, Insurance and Freight 🌊 僅限海運</div>
+          <h3>傳統海運大宗貿易最愛用！賣方買最低保險</h3>
+        </div>
+      </div>
+      <div class="term-who">
+        <div class="term-who-box seller">
+          <h4>🟢 賣方負責</h4>
+          <ul><li>出口清關</li><li>支付海運費</li><li>投保最低保險（C款）受益人為買方</li></ul>
+        </div>
+        <div class="term-who-box buyer">
+          <h4>🔴 買方負責</h4>
+          <ul><li>裝船後的風險</li><li>進口清關+關稅</li><li>貨受損要自己向保險公司索賠</li></ul>
+        </div>
+      </div>
+      <div class="term-tip">⚠️ <b>2020後：</b>CIF 的保險維持 C款（最低）只涵蓋火災、沉船、擱淺等重大事故，不含一般損壞或貨物變質！<br>敏感貨物（如食品、精密儀器）建議額外要求投保 A款全險。</div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ════════════════════════════════════════ -->
+<!-- S3: 2020 三大新變化                     -->
+<!-- ════════════════════════════════════════ -->
+<section id="s3">
+  <div class="ch-label">Chapter 03 · 約 7 分鐘</div>
+  <h2 class="ch-title">Incoterms 2020<br><span class="accent">三大重要新變化</span></h2>
+  <div class="ch-desc">2020年不只是換個年份，有三個實質性的改動，考試、實務都很重要！</div>
+  <div class="time-badge">⏱ 預計 7 分鐘</div>
+
+  <div class="card-grid cols3" style="margin-bottom:28px">
+    <div class="card highlight">
+      <div style="font-size:2.2rem;margin-bottom:10px">🗺️</div>
+      <h3>變化 1：DAT → DPU</h3>
+      <p>「終端站交貨」改為「目的地卸貨交貨」，交貨地點更靈活，任何地方都可以！</p>
+    </div>
+    <div class="card highlight">
+      <div style="font-size:2.2rem;margin-bottom:10px">🛡️</div>
+      <h3>變化 2：CIP 升級保險</h3>
+      <p>CIP 的保險從最低 C款 升級為全險 A款，更適合高價製成品。</p>
+    </div>
+    <div class="card highlight">
+      <div style="font-size:2.2rem;margin-bottom:10px">📄</div>
+      <h3>變化 3：FCA 可拿提單</h3>
+      <p>解決了 FCA 無法取得「裝船提單」、不能用信用狀結款的老問題！</p>
+    </div>
+  </div>
+
+  <div style="background:var(--navy2);border:1px solid rgba(255,255,255,0.07);border-radius:var(--radius);overflow:hidden;margin-bottom:20px">
+    <table class="data-table">
+      <thead><tr><th>術語</th><th>2010 版保險</th><th>2020 版保險</th><th>適合貨物</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><b style="color:var(--gold);font-family:'JetBrains Mono'">CIF</b></td>
+          <td>C款（最低險）</td>
+          <td>C款（維持不變）</td>
+          <td>石油、穀物、礦石等大宗散裝貨</td>
+        </tr>
+        <tr>
+          <td><b style="color:var(--gold);font-family:'JetBrains Mono'">CIP</b></td>
+          <td>C款（最低險）</td>
+          <td><span class="badge good">升級 A款（全險）</span></td>
+          <td>電子產品、機械、精密儀器</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="analogy">
+    <div class="analogy-label">📱 FCA 提單問題比喻</div>
+    <p><b>問題：</b>越南賣家寄貨給丹麥買家，合約用 FCA（交給貨運公司就算完成）。但丹麥買家的銀行說：「要看到<strong>裝船提單</strong>才能付錢！」
+    <br>麻煩在哪？賣家交貨時船還沒開，拿不到裝船提單，銀行不付錢！
+    <br><b>2020 解方：</b>合約可以約定買方通知船公司，貨裝上船後補開提單給賣方。✅ 問題解決！</p>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ════════════════════════════════════════ -->
+<!-- S4: 實務案例                            -->
+<!-- ════════════════════════════════════════ -->
+<section id="s4">
+  <div class="ch-label">Chapter 04 · 約 8 分鐘</div>
+  <h2 class="ch-title">4 個真實世界案例<br><span class="accent">學教訓，比背規則更有效！</span></h2>
+  <div class="ch-desc">點擊每個案例，看看真實貿易中的「坑」在哪裡，以及正確做法。</div>
+  <div class="time-badge">⏱ 預計 8 分鐘</div>
+
+  <div class="case-card" onclick="toggleCase(this)">
+    <div class="case-header">
+      <div class="case-meta">
+        <div class="case-num">1</div>
+        <div class="case-title">
+          <h4>🇯🇵 日本 → 🇸🇬 新加坡：EXW 的陷阱</h4>
+          <p>精密儀器 × 堆高機翻覆事故</p>
+        </div>
+      </div>
+      <div class="case-toggle">+</div>
+    </div>
+    <div class="case-body">
+      <div class="case-scene">📋 場景：新加坡買方向日本工廠採購精密儀器，合約使用 EXW。裝車時，<strong>賣方的堆高機意外側翻</strong>，儀器損壞。</div>
+      <div class="case-problem"><b>⚠️ 問題：</b>雖然是賣方的堆高機造成的，但 EXW 下賣方沒有裝車義務。<br>法律上，這個損失算<strong>買方的</strong>！買方沒有保險，損失數百萬日圓。</div>
+      <div class="case-solution"><b>✅ 解決方案：</b>改用 FCA（賣方工廠），明確寫「FCA (Seller's Premises)」。<br>這樣裝車由賣方負責，損失就算賣方的，買方有保障。</div>
+    </div>
+  </div>
+
+  <div class="case-card" onclick="toggleCase(this)">
+    <div class="case-header">
+      <div class="case-meta">
+        <div class="case-num">2</div>
+        <div class="case-title">
+          <h4>🇩🇪 德國 → 🇮🇳 印度：DAP 卸貨那一刻</h4>
+          <p>電子零件 × 孟買雨季意外</p>
+        </div>
+      </div>
+      <div class="case-toggle">+</div>
+    </div>
+    <div class="case-body">
+      <div class="case-scene">📋 場景：德國賣方用 DAP 把電子零件送往孟買倉庫。卡車到達倉庫門口時，印度正值雨季，<strong>卸貨時雨水滲入</strong>，零件受損。</div>
+      <div class="case-problem"><b>⚠️ 問題：</b>DAP 規定賣方只需「送達、準備好卸貨」。卸貨的風險由買方承擔。<br>雖然是老天爺的錯，<strong>損失算印度買方的！</strong></div>
+      <div class="case-solution"><b>✅ 解決方案：</b>若買方想讓賣方連卸貨也負責，改用 <strong>DPU</strong>！<br>或者在合約中加上「賣方應在倉庫內完成交貨」的附帶條款。</div>
+    </div>
+  </div>
+
+  <div class="case-card" onclick="toggleCase(this)">
+    <div class="case-header">
+      <div class="case-meta">
+        <div class="case-num">3</div>
+        <div class="case-title">
+          <h4>🇫🇷 法國 → 🇧🇷 巴西：CIF 保險的盲點</h4>
+          <p>進口紅酒 × 高溫變質索賠失敗</p>
+        </div>
+      </div>
+      <div class="case-toggle">+</div>
+    </div>
+    <div class="case-body">
+      <div class="case-scene">📋 場景：法國酒商以 CIF 出口紅酒到巴西桑托斯港，投保 <strong>ICC C款（最低險）</strong>。途中氣候酷熱，紅酒變質。</div>
+      <div class="case-problem"><b>⚠️ 問題：</b>ICC C款 只涵蓋火災、沉船、擱淺等重大事故，<strong>不包含高溫導致的變質！</strong><br>買方雖然有保單，卻無法向保險公司申請賠償。損失全部自己吞。</div>
+      <div class="case-solution"><b>✅ 解決方案：</b>對於溫度敏感貨物，買方應在合約中要求賣方投保 <strong>ICC A款（全險）</strong> 或「冷藏特別險」。<br>或者直接用 CIP（已強制規定全險）！</div>
+    </div>
+  </div>
+
+  <div class="case-card" onclick="toggleCase(this)">
+    <div class="case-header">
+      <div class="case-meta">
+        <div class="case-num">4</div>
+        <div class="case-title">
+          <h4>🇻🇳 越南 → 🇩🇰 丹麥：FCA × 信用狀大挑戰</h4>
+          <p>家具出口 × 提單結款問題完美解決</p>
+        </div>
+      </div>
+      <div class="case-toggle">+</div>
+    </div>
+    <div class="case-body">
+      <div class="case-scene">📋 場景：丹麥家具商要求越南工廠用 FCA，但丹麥銀行規定要有「裝船提單」才能透過信用狀付款。</div>
+      <div class="case-problem"><b>⚠️ 問題：</b>FCA 交貨時船還沒開，越南工廠拿不到裝船提單，導致信用狀無法議付，收不到貨款！</div>
+      <div class="case-solution"><b>✅ 解決方案（2020版新條款！）：</b>雙方在合約中加入「由丹麥買方通知承運人，貨物裝船後補發裝船提單給越南賣方」的條款。<br>越南工廠照常在倉庫完成交貨（風險移轉），再收到提單，去銀行順利拿到貨款！</div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ════════════════════════════════════════ -->
+<!-- S5: 金融工具                            -->
+<!-- ════════════════════════════════════════ -->
+<section id="s5">
+  <div class="ch-label">Chapter 05 · 約 5 分鐘</div>
+  <h2 class="ch-title">Incoterms × 付款方式<br><span class="accent">怎麼搭才不吃虧？</span></h2>
+  <div class="ch-desc">貿易術語和付款方式要搭配得當，否則可能「貨出去了，錢拿不到」。</div>
+  <div class="time-badge">⏱ 預計 5 分鐘</div>
+
+  <div class="analogy">
+    <div class="analogy-label">💳 付款方式比喻</div>
+    <p><b>信用狀（L/C）：</b>銀行當中間人，賣方交單據，銀行審核無誤就付錢。就像「第三方擔保付款」。<br>
+    <b>電匯（T/T）：</b>直接轉帳，靠雙方信任。像是「先付訂金、後付尾款」。</p>
+  </div>
+
+  <div style="background:var(--navy2);border:1px solid rgba(255,255,255,0.07);border-radius:var(--radius);overflow:hidden;margin:20px 0">
+    <table class="data-table">
+      <thead><tr><th>術語組別</th><th>與信用狀（L/C）配合</th><th>原因</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><b style="color:var(--gold);font-family:'JetBrains Mono'">C 組<br>CIF / CIP / CFR / CPT</b></td>
+          <td><span class="badge good">✓ 最推薦</span></td>
+          <td>賣方控制運輸，能直接取得提單交給銀行</td>
+        </tr>
+        <tr>
+          <td><b style="color:var(--blue-accent);font-family:'JetBrains Mono'">F 組<br>FCA / FOB / FAS</b></td>
+          <td><span class="badge ok">△ 需謹慎</span></td>
+          <td>買方控制運費，若買方不配合，賣方可能拿不到提單。<br>搭配 FCA 2020版提單條款可解決。</td>
+        </tr>
+        <tr>
+          <td><b style="color:var(--red);font-family:'JetBrains Mono'">D 組<br>DAP / DPU / DDP</b></td>
+          <td><span class="badge bad">✗ 極少用</span></td>
+          <td>屬於「到貨收據」合約，若買方拒收，賣方無法從銀行取款</td>
+        </tr>
+        <tr>
+          <td><b style="color:var(--text-dim);font-family:'JetBrains Mono'">EXW</b></td>
+          <td><span class="badge bad">✗ 不建議</span></td>
+          <td>賣方掌控力最小，無法確保取得提單</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card-grid cols2">
+    <div class="card">
+      <div class="card-icon">💸</div>
+      <h3>預付電匯（T/T in advance）</h3>
+      <p>買方先匯錢。賣方風險最小，可以用 EXW 或 F 組，運費成本讓買方自己想辦法。</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🤝</div>
+      <h3>後付電匯（憑提單付款）</h3>
+      <p>賣方必須掌握提單！建議用 C 組（賣方委託自己的貨代），避免買方和貨代「串通」無單放貨。</p>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ════════════════════════════════════════ -->
+<!-- S6: QUIZ                                -->
+<!-- ════════════════════════════════════════ -->
+<section id="s6">
+  <div class="ch-label">隨堂測驗 · 約 5 分鐘</div>
+  <h2 class="ch-title">🎯 隨堂測驗<br><span class="accent">10 題，測測你學會了嗎？</span></h2>
+  <div class="ch-desc">選完後點「確認答案」，每題都有詳細解說！</div>
+  <div class="time-badge">⏱ 預計 5 分鐘</div>
+
+  <div id="quiz-wrap">
+
+    <div class="quiz-q" id="q1">
+      <div class="q-num">Q1 / 10</div>
+      <div class="q-text">Incoterms 2020 主要規範國際貿易中的哪三件事？</div>
+      <div class="q-options">
+        <button class="q-opt" onclick="selectOpt(this,'q1',false)">A. 所有權轉移、付款方式、法律適用</button>
+        <button class="q-opt" onclick="selectOpt(this,'q1',true)">B. 義務分配、風險移轉、費用分配</button>
+        <button class="q-opt" onclick="selectOpt(this,'q1',false)">C. 貨物品質、交期、賠償責任</button>
+        <button class="q-opt" onclick="selectOpt(this,'q1',false)">D. 保險金額、關稅稅率、匯率</button>
+      </div>
+      <div class="q-explain">✅ 正確答案：B。Incoterms 專注於「義務（誰做什麼）」、「風險（誰的損失）」和「費用（誰付錢）」。所有權轉移、付款方式等不在 Incoterms 範圍內。</div>
+    </div>
+
+    <div class="quiz-q" id="q2">
+      <div class="q-num">Q2 / 10</div>
+      <div class="q-text">下列哪個術語，賣方的責任「最小」？</div>
+      <div class="q-options">
+        <button class="q-opt" onclick="selectOpt(this,'q2',false)">A. DDP</button>
+        <button class="q-opt" onclick="selectOpt(this,'q2',false)">B. CIF</button>
+        <button class="q-opt" onclick="selectOpt(this,'q2',true)">C. EXW</button>
+        <button class="q-opt" onclick="selectOpt(this,'q2',false)">D. DAP</button>
+      </div>
+      <div class="q-explain">✅ 正確答案：C。EXW（工廠交貨）是賣方責任最小的術語，賣方只需在自己的工廠場地備好貨物，其餘一切（包括裝車、出口清關、運輸）都由買方負責。</div>
+    </div>
+
+    <div class="quiz-q" id="q3">
+      <div class="q-num">Q3 / 10</div>
+      <div class="q-text">Incoterms 2020 中，哪個是「全新術語」，取代了 2010 版的 DAT？</div>
+      <div class="q-options">
+        <button class="q-opt" onclick="selectOpt(this,'q3',false)">A. DAP</button>
+        <button class="q-opt" onclick="selectOpt(this,'q3',true)">B. DPU</button>
+        <button class="q-opt" onclick="selectOpt(this,'q3',false)">C. DDP</button>
+        <button class="q-opt" onclick="selectOpt(this,'q3',false)">D. FCA</button>
+      </div>
+      <div class="q-explain">✅ 正確答案：B。DPU（Delivered at Place Unloaded，目的地卸貨交貨）是 2020 版新增的術語，取代了舊版的 DAT。它不再限制必須在「終端站」交貨，任何地點都可以，且賣方需負責卸貨。</div>
+    </div>
+
+    <div class="quiz-q" id="q4">
+      <div class="q-num">Q4 / 10</div>
+      <div class="q-text">使用 FOB 術語做貨櫃貿易，會有什麼主要風險？</div>
+      <div class="q-options">
+        <button class="q-opt" onclick="selectOpt(this,'q4',false)">A. 賣方需要負責支付全部運費</button>
+        <button class="q-opt" onclick="selectOpt(this,'q4',true)">B. 貨在堆場等待裝船期間，風險仍在賣方，出事算賣方的</button>
+        <button class="q-opt" onclick="selectOpt(this,'q4',false)">C. 買方必須自己辦理出口清關</button>
+        <button class="q-opt" onclick="selectOpt(this,'q4',false)">D. 保險費由賣方承擔</button>
+      </div>
+      <div class="q-explain">✅ 正確答案：B。FOB 的風險在貨物「裝上船」時移轉，但貨櫃在碼頭堆場等待裝船的 3-5 天內，若發生火災或爆炸，風險仍屬賣方。正確做法是改用 FCA，在交給港口承運人時就移轉風險。</div>
+    </div>
+
+    <div class="quiz-q" id="q5">
+      <div class="q-num">Q5 / 10</div>
+      <div class="q-text">Incoterms 2020 對 CIP 術語的保險要求，有什麼重大改變？</div>
+      <div class="q-options">
+        <button class="q-opt" onclick="selectOpt(this,'q5',false)">A. CIP 不再需要投保保險</button>
+        <button class="q-opt" onclick="selectOpt(this,'q5',false)">B. CIP 改為由買方負責投保</button>
+        <button class="q-opt" onclick="selectOpt(this,'q5',true)">C. CIP 的保險升級為 ICC A款（全險），不再是最低的 C款</button>
+        <button class="q-opt" onclick="selectOpt(this,'q5',false)">D. CIP 和 CIF 的保險要求統一，都改為 A款</button>
+      </div>
+      <div class="q-explain">✅ 正確答案：C。2020 版中，CIP 的保險升級為全險（ICC A款），適合高價製成品。但 CIF 維持最低的 C款，適合大宗散裝商品。注意：兩者保險要求是不同的！</div>
+    </div>
+
+    <div class="quiz-q" id="q6">
+      <div class="q-num">Q6 / 10</div>
+      <div class="q-text">下列哪些術語「僅限」海運及內陸水路使用？（選一個最佳答案）</div>
+      <div class="q-options">
+        <button class="q-opt" onclick="selectOpt(this,'q6',false)">A. EXW、FCA、CPT、CIP</button>
+        <button class="q-opt" onclick="selectOpt(this,'q6',true)">B. FAS、FOB、CFR、CIF</button>
+        <button class="q-opt" onclick="selectOpt(this,'q6',false)">C. DAP、DPU、DDP、FCA</button>
+        <button class="q-opt" onclick="selectOpt(this,'q6',false)">D. FOB、DAP、CIF、EXW</button>
+      </div>
+      <div class="q-explain">✅ 正確答案：B。FAS、FOB、CFR、CIF 這四個術語的風險界點與「船邊」或「船上」緊密相關，所以只適用於海運及內陸水路，不適用於貨櫃多式聯運或空運。</div>
+    </div>
+
+    <div class="quiz-q" id="q7">
+      <div class="q-num">Q7 / 10</div>
+      <div class="q-text">使用信用狀（L/C）結算時，哪一組 Incoterms 術語最推薦搭配使用？</div>
+      <div class="q-options">
+        <button class="q-opt" onclick="selectOpt(this,'q7',false)">A. D 組（DAP、DPU、DDP）</button>
+        <button class="q-opt" onclick="selectOpt(this,'q7',false)">B. E 組（EXW）</button>
+        <button class="q-opt" onclick="selectOpt(this,'q7',true)">C. C 組（CIF、CIP、CFR、CPT）</button>
+        <button class="q-opt" onclick="selectOpt(this,'q7',false)">D. 以上都一樣</button>
+      </div>
+      <div class="q-explain">✅ 正確答案：C。C 組術語下，賣方負責安排運輸，能直接控制提單的取得與內容。信用狀是「單據買賣」，銀行只看提單，所以賣方能控制提單就能順利議付收款。</div>
+    </div>
+
+    <div class="quiz-q" id="q8">
+      <div class="q-num">Q8 / 10</div>
+      <div class="q-text">某合約寫「FOB Shanghai」，以下哪個描述是正確的？</div>
+      <div class="q-options">
+        <button class="q-opt" onclick="selectOpt(this,'q8',false)">A. 這是完全正確的寫法，非常清楚</button>
+        <button class="q-opt" onclick="selectOpt(this,'q8',true)">B. 這個寫法不夠精確，應指明具體碼頭（如洋山港），否則有爭議風險</button>
+        <button class="q-opt" onclick="selectOpt(this,'q8',false)">C. FOB 不能用於上海港</button>
+        <button class="q-opt" onclick="selectOpt(this,'q8',false)">D. 賣方在交貨前就必須先付保險費</button>
+      </div>
+      <div class="q-explain">✅ 正確答案：B。上海港有洋山、外高橋等多個碼頭，若不指明具體碼頭，賣方送錯地點的延誤費與滯期費可能造成糾紛。標準寫法應為：FOB [具體碼頭名稱] Incoterms 2020。</div>
+    </div>
+
+    <div class="quiz-q" id="q9">
+      <div class="q-num">Q9 / 10</div>
+      <div class="q-text">使用 DDP 術語，賣方「進口關稅」由誰支付？</div>
+      <div class="q-options">
+        <button class="q-opt" onclick="selectOpt(this,'q9',false)">A. 買方支付</button>
+        <button class="q-opt" onclick="selectOpt(this,'q9',false)">B. 由買賣雙方平分</button>
+        <button class="q-opt" onclick="selectOpt(this,'q9',true)">C. 賣方支付</button>
+        <button class="q-opt" onclick="selectOpt(this,'q9',false)">D. 由進口國政府補貼</button>
+      </div>
+      <div class="q-explain">✅ 正確答案：C。DDP（完稅後交貨）是賣方責任最大的術語，賣方需負責包含進口關稅在內的一切費用與風險，直到把貨交到買方指定地點為止。這對賣方的成本壓力很大！</div>
+    </div>
+
+    <div class="quiz-q" id="q10">
+      <div class="q-num">Q10 / 10</div>
+      <div class="q-text">在法國 → 巴西 CIF 紅酒案例中，買方為何無法索賠？</div>
+      <div class="q-options">
+        <button class="q-opt" onclick="selectOpt(this,'q10',false)">A. 因為 CIF 下賣方不需要買保險</button>
+        <button class="q-opt" onclick="selectOpt(this,'q10',false)">B. 因為買方沒有在合約上簽名</button>
+        <button class="q-opt" onclick="selectOpt(this,'q10',true)">C. 因為 ICC C款保險不涵蓋高溫變質，只涵蓋火災、沉船等重大事故</button>
+        <button class="q-opt" onclick="selectOpt(this,'q10',false)">D. 因為 CIF 只適用於工業品，不適用酒類</button>
+      </div>
+      <div class="q-explain">✅ 正確答案：C。CIF 要求賣方投保最低保障的 ICC C款，但 C款只涵蓋特定重大風險（火災、沉船等），高溫導致的貨物變質不在其中。對於溫度敏感貨物，應要求投保 ICC A款（全險）或加購特別險。</div>
+    </div>
+
+    <button id="quiz-submit" onclick="submitQuiz()" disabled>✋ 請先完成所有題目</button>
+
+    <div id="quiz-result">
+      <div class="result-score" id="result-score">0/10</div>
+      <div class="result-label">你的得分</div>
+      <div class="result-msg" id="result-msg"></div>
+      <button id="retry-btn" onclick="retryQuiz()">🔄 重新作答</button>
+    </div>
+  </div>
+
+  <div style="text-align:center;margin-top:48px;padding:32px;background:var(--navy2);border-radius:var(--radius);border:1px solid rgba(232,160,32,0.15)">
+    <div style="font-size:2rem;margin-bottom:12px">🎓</div>
+    <div style="font-family:'Noto Serif TC',serif;font-size:1.3rem;color:var(--cream);font-weight:700;margin-bottom:8px">恭喜完成 45 分鐘課程！</div>
+    <div style="font-size:0.9rem;color:var(--text-dim);max-width:500px;margin:0 auto">
+      記住三個核心觀念：<br>
+      <b style="color:var(--gold)">①</b> 選最適合的術語，不是最方便的 &nbsp;
+      <b style="color:var(--gold)">②</b> 術語要和付款方式配合 &nbsp;
+      <b style="color:var(--gold)">③</b> 地點要寫得精確清楚
+    </div>
+  </div>
+</section>
+
+<script>
+// ── TIMER ──
+let startTime = Date.now();
+setInterval(() => {
+  let elapsed = Math.floor((Date.now() - startTime) / 1000);
+  let m = String(Math.floor(elapsed / 60)).padStart(2, '0');
+  let s = String(elapsed % 60).padStart(2, '0');
+  document.getElementById('timer-display').textContent = m + ':' + s;
+}, 1000);
+
+// ── SCROLL PROGRESS ──
+const sections = ['s0','s1','s2','s3','s4','s5','s6'];
+const dots = document.querySelectorAll('.nav-dot');
+
+function updateProgress() {
+  let scrollY = window.scrollY;
+  let total = document.body.scrollHeight - window.innerHeight;
+  let pct = Math.min(100, (scrollY / total) * 100);
+  document.getElementById('progress-fill').style.width = pct + '%';
+
+  let activeIdx = 0;
+  sections.forEach((id, i) => {
+    let el = document.getElementById(id);
+    if (el && el.getBoundingClientRect().top <= 100) activeIdx = i;
+  });
+  document.getElementById('cur-sec').textContent = activeIdx;
+  dots.forEach((d, i) => d.classList.toggle('active', i === activeIdx));
+}
+window.addEventListener('scroll', updateProgress);
+
+function scrollToSection(i) {
+  document.getElementById(sections[i]).scrollIntoView({ behavior: 'smooth' });
+}
+
+// ── TERM TABS ──
+const termData = {
+  EXW: {pos: 3},  FCA: {pos: 17}, CPT: {pos: 31}, CIP: {pos: 42},
+  DAP: {pos: 57}, DPU: {pos: 70}, DDP: {pos: 83},
+  FAS: {pos: 22}, FOB: {pos: 33}, CFR: {pos: 47}, CIF: {pos: 58}
+};
+const termOrder = ['EXW','FCA','CPT','CIP','DAP','DPU','DDP','FAS','FOB','CFR','CIF'];
+
+function showTerm(code, tabIdx) {
+  // Hide all details
+  document.querySelectorAll('.term-detail').forEach(d => d.classList.remove('show'));
+  document.getElementById('td-' + code).classList.add('show');
+  // Update tabs
+  document.querySelectorAll('.term-tab').forEach((t, i) => t.classList.toggle('active', i === tabIdx));
+  // Move ruler pin
+  let pos = termData[code].pos;
+  let pin = document.getElementById('risk-pin');
+  pin.style.left = pos + '%';
+  document.getElementById('pin-label').textContent = code;
+}
+
+// ── CASE TOGGLE ──
+function toggleCase(el) {
+  el.classList.toggle('open');
+}
+
+// ── QUIZ ──
+let answers = {};
+let submitted = false;
+const correctMap = {q1:1, q2:2, q3:1, q4:1, q5:2, q6:1, q7:2, q8:1, q9:2, q10:2};
+// 0-indexed button position that is correct
+const correctAnswers = {
+  q1: 1, q2: 2, q3: 1, q4: 1, q5: 2,
+  q6: 1, q7: 2, q8: 1, q9: 2, q10: 2
+};
+
+function selectOpt(btn, qid, isCorrect) {
+  if (submitted) return;
+  let opts = btn.closest('.q-options').querySelectorAll('.q-opt');
+  opts.forEach(o => o.classList.remove('selected'));
+  btn.classList.add('selected');
+  answers[qid] = { btn, isCorrect };
+  // Check if all answered
+  if (Object.keys(answers).length === 10) {
+    let sub = document.getElementById('quiz-submit');
+    sub.disabled = false;
+    sub.textContent = '✅ 確認答案';
+  }
+}
+
+function submitQuiz() {
+  if (submitted) return;
+  submitted = true;
+  let score = 0;
+  document.querySelectorAll('.quiz-q').forEach(qEl => {
+    let qid = qEl.id;
+    let opts = qEl.querySelectorAll('.q-opt');
+    opts.forEach(o => o.disabled = true);
+    let chosen = answers[qid];
+    if (chosen) {
+      if (chosen.isCorrect) {
+        chosen.btn.classList.add('correct-ans');
+        qEl.classList.add('correct');
+        score++;
+      } else {
+        chosen.btn.classList.add('wrong-ans');
+        qEl.classList.add('wrong');
+        // Show correct answer
+        opts.forEach(o => {
+          if (o.textContent.trim().startsWith('B') && qid === 'q1') { /* handled */ }
+        });
+        // Mark correct option green
+        let allOpts = qEl.querySelectorAll('.q-opt');
+        let correctIdx = correctAnswers[qid];
+        if (allOpts[correctIdx]) allOpts[correctIdx].classList.add('correct-ans');
+      }
+    }
+    qEl.querySelector('.q-explain').classList.add('show');
+  });
+  document.getElementById('quiz-submit').style.display = 'none';
+  let result = document.getElementById('quiz-result');
+  result.style.display = 'block';
+  document.getElementById('result-score').textContent = score + '/10';
+  let msgs = [
+    [0,3, '💪 再複習一遍，你一定可以的！'],
+    [4,6, '😊 不錯的開始！建議再看一遍案例章節。'],
+    [7,8, '👍 表現很好！再加把勁就能滿分！'],
+    [9,9, '🌟 非常優秀！差一點點就完美了！'],
+    [10,10,'🎉 滿分！你已經掌握 Incoterms 2020 的核心精髓！']
+  ];
+  let msg = msgs.find(m => score >= m[0] && score <= m[1]);
+  document.getElementById('result-msg').textContent = msg ? msg[2] : '';
+}
+
+function retryQuiz() {
+  submitted = false;
+  answers = {};
+  document.querySelectorAll('.quiz-q').forEach(el => {
+    el.classList.remove('correct','wrong');
+    el.querySelectorAll('.q-opt').forEach(o => {
+      o.classList.remove('selected','correct-ans','wrong-ans');
+      o.disabled = false;
+    });
+    el.querySelector('.q-explain').classList.remove('show');
+  });
+  let sub = document.getElementById('quiz-submit');
+  sub.style.display = 'block';
+  sub.disabled = true;
+  sub.textContent = '✋ 請先完成所有題目';
+  document.getElementById('quiz-result').style.display = 'none';
+  document.getElementById('s6').scrollIntoView({ behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
